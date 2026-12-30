@@ -5,10 +5,8 @@ declare(strict_types=1);
 namespace ScraperCheck\WordPress;
 
 use ScraperCheck\Cli;
-use ScraperCheck\FileStore;
 use ScraperCheck\Request;
 use ScraperCheck\ScraperCheck;
-use ScraperCheck\Web;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -24,18 +22,23 @@ final class Plugin
     public const LAST = 'scraper_check_last_update';
     public const UPDATE = 'scraper_check_update';
 
+    public const SWEEP = 'scraper_check_sweep';
+    public const VERSION = '0.1.1';
+
     private static ?ScraperCheck $check = null;
+    private static string $file = '';
 
     public static function start(string $file): void
     {
-        $own = ABSPATH . WPINC . '/certificates/ca-bundle.crt';       // WordPress brings its own: many a server has none
-        Web::$certificates = is_readable($own) ? $own : '';
+        self::$file = $file;
         add_action('init', [self::class, 'look'], 0);       // who is signed in is known by then, and no page is being made yet
         add_action(self::UPDATE, [self::class, 'update']);
+        add_action(self::SWEEP, [Table::class, 'sweep'], 10, 0);
         add_filter('robots_txt', [self::class, 'robots'], 20);
         register_activation_hook($file, [self::class, 'activate']);
         register_deactivation_hook($file, static function (): void {
             wp_unschedule_hook(self::UPDATE);
+            wp_unschedule_hook(self::SWEEP);
         });
         if (is_admin()) {
             Admin::start($file);
@@ -67,6 +70,12 @@ final class Plugin
         return $found;
     }
 
+    /** The plugin's main file. */
+    public static function file(): string
+    {
+        return self::$file;
+    }
+
     public static function check(): ScraperCheck
     {
         return self::$check ??= self::make(self::options());
@@ -79,11 +88,16 @@ final class Plugin
     {
         $home = self::home();
         $folder = self::folder();
+        Table::make();
         unset($options['robots']);
         $at = static fn (array $paths): array => array_map(static fn (string $path): string => $home . $path, $paths);
         $settings = [
             'lists_file' => "$folder/addresses.bin",
-            'store' => new FileStore("$folder/counts"),
+            'store' => new Table(),
+            'template' => Screen::of(...),
+            'log' => static function (string $level, string $text): void {
+                error_log("scraper-check: $text"); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- the owner has to be able to find out what is wrong
+            },
             // Without pretty addresses the web server sends only index.php to WordPress.
             'human_path' => get_option('permalink_structure') ? '/are-you-human/' : '/index.php/are-you-human/',
             'signed_in' => static fn (): bool => is_user_logged_in(),
@@ -100,7 +114,7 @@ final class Plugin
         $settings = (array) apply_filters('scraper_check_settings', $settings);
 
         /** For tests: a function to ask in place of Turnstile, hCaptcha or reCAPTCHA. */
-        return new ScraperCheck($settings, ask: apply_filters('scraper_check_provider', null));
+        return new ScraperCheck($settings, ask: apply_filters('scraper_check_provider', Download::ask(...)), fetch: Download::fetch(...));
     }
 
     public static function look(): void
@@ -117,14 +131,14 @@ final class Plugin
             $check = self::check();
             $answer = $check->check($request);
         } catch (\Throwable $e) {       // the site matters more than who is reading it
-            error_log('scraper-check: ' . $e->getMessage());        // phpcs:ignore WordPress.PHP.DevelopmentFunctions
+            error_log('scraper-check: ' . $e->getMessage()); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- the owner has to be able to find out what is wrong
 
             return;
         }
         if ($answer !== null && !headers_sent()) {
             // So that no caching plugin keeps the check as the page.
-            defined('DONOTCACHEPAGE') || define('DONOTCACHEPAGE', true);
-            do_action('litespeed_control_set_nocache', 'scraper-check');
+            defined('DONOTCACHEPAGE') || define('DONOTCACHEPAGE', true); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- the name the caching plugins look for
+            do_action('litespeed_control_set_nocache', 'scraper-check'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache's own hook
             $answer->send($check);
             exit;
         }
@@ -176,6 +190,9 @@ final class Plugin
         self::folder();
         if (!wp_next_scheduled(self::UPDATE)) {
             wp_schedule_event(time() + 30, 'weekly', self::UPDATE);
+        }
+        if (!wp_next_scheduled(self::SWEEP)) {
+            wp_schedule_event(time() + 3600, 'hourly', self::SWEEP);
         }
     }
 

@@ -91,11 +91,11 @@ final class Settings
     public static function make(array $given): array
     {
         foreach (self::FROM_ENVIRONMENT as $name => $variable) {
-            $given[$name] ??= (string) ($_SERVER[$variable] ?? $_ENV[$variable] ?? getenv($variable));
+            $given[$name] ??= (string) ($_SERVER[$variable] ?? $_ENV[$variable] ?? getenv($variable)); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- the names of environment variables are fixed
         }
         $wrong = self::problems($given);
         if ($wrong !== []) {
-            throw new SettingsError(implode("\n", $wrong));
+            throw new SettingsError(implode("\n", $wrong)); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output: whoever shows this text escapes it
         }
 
         /** @var array<string, mixed> */
@@ -111,7 +111,7 @@ final class Settings
     {
         $found = str_ends_with($path, '.php') ? require $path : json_decode((string) file_get_contents($path), true);
 
-        return is_array($found) ? $found : throw new SettingsError(basename($path) . ' holds no settings.');
+        return is_array($found) ? $found : throw new SettingsError(basename($path) . ' holds no settings.'); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output: whoever shows this text escapes it
     }
 
     /**

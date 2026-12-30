@@ -103,6 +103,6 @@ final class Request
 
     private static function server(string $name): string
     {
-        return is_string($_SERVER[$name] ?? null) ? $_SERVER[$name] : '';
+        return is_string($_SERVER[$name] ?? null) ? $_SERVER[$name] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- src/Plugin.php unslashed it, and it is judged as it was sent
     }
 }

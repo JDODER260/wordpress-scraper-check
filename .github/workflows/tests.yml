@@ -22,14 +22,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {php: "8.1", wordpress: "wordpress-6.4"}
-          - {php: "8.4", wordpress: "latest"}
+          - {php: "8.1", wordpress: "wordpress-6.5", database: ""}
+          - {php: "8.4", wordpress: "latest", database: "127.0.0.1"}       # the MySQL that GitHub's computers bring along
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
-        with: {php-version: "${{ matrix.php }}", coverage: none, extensions: "pdo_sqlite, curl"}
+        with: {php-version: "${{ matrix.php }}", coverage: none, extensions: "pdo_sqlite, mysqli, curl"}
       - run: |
           curl -sSLo wp.zip https://wordpress.org/${{ matrix.wordpress }}.zip
           curl -sSLo sqlite.zip https://downloads.wordpress.org/plugin/sqlite-database-integration.latest-stable.zip
           unzip -q wp.zip -d site && unzip -q sqlite.zip -d site/wordpress/wp-content/plugins
+      - if: matrix.database
+        run: sudo systemctl start mysql && mysql -uroot -proot -e 'CREATE DATABASE wordpress'
       - run: php tests/run.php site/wordpress
+        env: {WP_TEST_DB_HOST: "${{ matrix.database }}", WP_TEST_DB_USER: root, WP_TEST_DB_PASSWORD: root}

@@ -30,7 +30,7 @@ final class ListsFile
 
     public function __destruct()
     {
-        fclose($this->file);
+        fclose($this->file); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- the 5 MB list is searched where it lies, a few bytes at a time; WP_Filesystem can only load it whole
     }
 
     /**
@@ -46,15 +46,15 @@ final class ListsFile
      */
     public static function open(string $path): self
     {
-        $file = is_file($path) ? @fopen($path, 'rb') : false;
+        $file = is_file($path) ? @fopen($path, 'rb') : false; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- the 5 MB list is searched where it lies, a few bytes at a time; WP_Filesystem can only load it whole
         if ($file === false) {
             throw new BadLists('there is no such file, or it may not be read');
         }
         stream_set_read_buffer($file, 0);       // every read is a few bytes somewhere else
-        $start = (string) fread($file, 12);
+        $start = (string) fread($file, 12); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread -- the 5 MB list is searched where it lies, a few bytes at a time; WP_Filesystem can only load it whole
         $length = strlen($start) === 12 && str_starts_with($start, self::MAGIC) ? self::numbers('V', substr($start, 8))[0] : 0;
         if ($length < 2 || $length > self::BIGGEST_HEAD) {
-            fclose($file);
+            fclose($file); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- the 5 MB list is searched where it lies, a few bytes at a time; WP_Filesystem can only load it whole
             throw new BadLists('not an address list');
         }
         try {

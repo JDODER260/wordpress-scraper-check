@@ -36,6 +36,6 @@ final class Answer
         foreach ($this->headers as [$name, $value]) {
             header("$name: $value", $name !== 'Set-Cookie');
         }
-        echo $this->body;
+        echo $this->body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the whole page, in which src/Screen.php escaped every part; or the style sheet
     }
 }

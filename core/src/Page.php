@@ -99,41 +99,6 @@ final class Page
 
     public function html(): string
     {
-        $e = static fn (mixed $text): string => htmlspecialchars((string) $text, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
-        $w = array_map($e, $this->words);
-        $nonce = $this->nonce !== '' ? " nonce=\"{$e($this->nonce)}\"" : '';
-        $failed = $this->failed ? "\n  <p class=\"error\" role=\"alert\">{$w['failed']}</p>" : '';
-        $contact = '';
-        if ($this->contact !== null) {
-            $contact = "\n  <p>{$w['cant']} <a href=\"{$e($this->contact['href'])}\">" . ($e($this->contact['text']) ?: $w['contact']) . '</a></p>';
-        }
-
-        return <<<HTML
-            <!doctype html>
-            <html lang="{$e($this->lang)}">
-            <head>
-              <meta charset="utf-8">
-              <meta name="viewport" content="width=device-width, initial-scale=1">
-              <title>{$w['title']}</title>
-              <link rel="stylesheet" href="{$e($this->style)}">
-              <script src="{$e($this->provider['script'])}"$nonce async defer></script>
-            </head>
-            <body>
-            <main>
-              <h1>{$w['title']}</h1>
-              <p>{$w['intro']}</p>$failed
-              <form method="post" action="{$e($this->action)}">
-                <input type="hidden" name="next" value="{$e($this->next)}">
-                <input type="hidden" name="why" value="{$e($this->why)}">
-                <div class="{$e($this->provider['css_class'])}" data-sitekey="{$e($this->siteKey)}"></div>
-                <button type="submit">{$w['continue']}</button>
-              </form>
-              <noscript><p>{$w['noscript']}</p></noscript>
-              <p class="small">{$w['cookies']}</p>$contact
-            </main>
-            </body>
-            </html>
-
-            HTML;
+        return StandardPage::of($this);
     }
 }

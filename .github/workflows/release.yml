@@ -18,7 +18,7 @@ jobs:
           grep -q "Version:           ${GITHUB_REF_NAME#v}$" scraper-check.php
           grep -q "Stable tag: ${GITHUB_REF_NAME#v}$" readme.txt
           mkdir scraper-check
-          cp -r core src scraper-check.php uninstall.php readme.txt LICENSE DISCLAIMER.md scraper-check/
+          cp -r core src scraper-check.php uninstall.php readme.txt LICENSE scraper-check/
           zip -qr scraper-check.zip scraper-check
           gh release upload "$GITHUB_REF_NAME" scraper-check.zip
         env:

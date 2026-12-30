@@ -141,7 +141,7 @@ final class Sources
      */
     private static function part(array $found, string $name): array
     {
-        return is_array($found[$name] ?? null) ? $found[$name] : throw new \UnexpectedValueException("no $name in it");
+        return is_array($found[$name] ?? null) ? $found[$name] : throw new \UnexpectedValueException("no $name in it"); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped, WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output: whoever shows this text escapes it
     }
 
     /**
@@ -151,11 +151,11 @@ final class Sources
     {
         foreach ([$first, $last] as $text) {
             if (!ctype_digit($text) || strlen($text) > 39 || (strlen($text) === 39 && strcmp($text, self::MOST) > 0)) {
-                throw new \UnexpectedValueException("an address that can't be");
+                throw new \UnexpectedValueException("an address that can't be"); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output: whoever shows this text escapes it
             }
         }
         if (strlen($last) < strlen($first) || (strlen($last) === strlen($first) && strcmp($last, $first) < 0)) {
-            throw new \UnexpectedValueException("an address that can't be");
+            throw new \UnexpectedValueException("an address that can't be"); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output: whoever shows this text escapes it
         }
         if (strlen($last) <= 10 && (int) $last <= 0xFFFFFFFF) {
             return [4, (int) $first, (int) $last];

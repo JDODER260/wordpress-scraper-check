@@ -8,57 +8,22 @@ use ScraperCheck\Lists\Address;
 use ScraperCheck\Lists\Refused;
 
 /**
- * scraper-check update-lists | explain | kept-about | report
+ * What can be asked by hand: update-lists, explain, kept-about, report.
  */
 final class Cli
 {
-    private const HELP = <<<'TEXT'
-        scraper-check --config=settings.php <what>
-
-          update-lists                         download the newest address lists; do this every week
-          explain <address> [<browser name>]   would this address be asked, and why?
-          report [<days>]                      who was asked, day by day
-          kept-about <address> [--delete]      everything kept about an address; --delete takes it away
-
-        --config is a PHP file that returns your settings, or a JSON file. --lists-file=<path> does without one.
-
-        TEXT;
+    private const HELP = 'scraper-check --config=settings.php <what>' . "\n"
+        . '' . "\n"
+        . '  update-lists                         download the newest address lists; do this every week' . "\n"
+        . '  explain <address> [<browser name>]   would this address be asked, and why?' . "\n"
+        . '  report [<days>]                      who was asked, day by day' . "\n"
+        . '  kept-about <address> [--delete]      everything kept about an address; --delete takes it away' . "\n"
+        . '' . "\n"
+        . '--config is a PHP file that returns your settings, or a JSON file. --lists-file=<path> does without one.' . "\n"
+        . '';
 
     /**
-     * @param list<string> $args without the program's own name
-     */
-    public static function main(array $args): int
-    {
-        ini_set('memory_limit', '256M');
-        $settings = $words = [];
-        $delete = false;
-        try {
-            foreach ($args as $arg) {
-                if (str_starts_with($arg, '--config=')) {
-                    $settings = [...Settings::fromFile(substr($arg, 9)), ...$settings];
-                } elseif (str_starts_with($arg, '--lists-file=')) {
-                    $settings['lists_file'] = substr($arg, 13);
-                } elseif ($arg === '--delete') {
-                    $delete = true;
-                } else {
-                    $words[] = $arg;
-                }
-            }
-            $say = static function (string $text): void {
-                echo $text, PHP_EOL;
-            };
-            $check = new ScraperCheck($settings);
-
-            return self::run($check, $words[0] ?? '', $words[1] ?? '', $words[2] ?? '', $delete, $say);
-        } catch (SettingsError $e) {
-            fwrite(STDERR, $e->getMessage() . PHP_EOL);
-
-            return 2;
-        }
-    }
-
-    /**
-     * The same for a framework's own commands.
+     * One command. A framework's own commands use this too.
      *
      * @param \Closure(string): void $say
      */

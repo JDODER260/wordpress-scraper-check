@@ -1,10 +1,10 @@
 === Scraper Check ===
 Contributors: jdoder260
 Tags: anti-scraping, bots, ai crawler, turnstile, captcha
-Requires at least: 6.4
+Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -40,6 +40,9 @@ It answers for the pages it kept, and those never reach the check. It is never t
 No. One that runs a real browser on a home connection and reads slowly gets in. This makes copying a whole site slow and dear, not impossible. It comes as it is, with no warranty: use at your own risk.
 
 == Changelog ==
+
+= 0.1.1 =
+Made the WordPress way: counts are in a table of the site's own database, so several servers share them, and lists come through WordPress's own requests.
 
 = 0.1.0 =
 The first one.

@@ -105,7 +105,7 @@ final class Admin
                 <h2><?php esc_html_e('1. The two keys', 'scraper-check'); ?></h2>
                 <table class="form-table" role="presentation"><?php
                     $row(__('Who draws the check', 'scraper-check'), sprintf('<select name="%s" aria-label="provider">%s</select>', $name('provider'), implode('', array_map(static fn (string $value, string $label): string => sprintf('<option value="%s" %s>%s</option>', $value, selected($o['provider'], $value, false), esc_html($label)), ['turnstile', 'hcaptcha', 'recaptcha'], ['Cloudflare Turnstile', 'hCaptcha', 'Google reCAPTCHA v2']))),
-                        __('Make a free pair of keys at <a href="https://www.cloudflare.com/products/turnstile/">Cloudflare Turnstile</a>. Your site doesn\'t have to be at Cloudflare.', 'scraper-check'));
+                        __('Make a free pair of keys at <a href="https://www.cloudflare.com/products/turnstile/">Cloudflare Turnstile</a>. Your site doesn\'t have to be at Cloudflare.', 'scraper-check')); // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- a link for the owner to press; nothing is loaded from there
                     $row(__('Site key', 'scraper-check'), $input('site_key'));
                     $row(__('Secret key', 'scraper-check'), sprintf('<input class="regular-text" type="password" name="%s" value="" autocomplete="off" aria-label="secret_key" placeholder="%s">', $name('secret_key'), $o['secret_key'] !== '' ? esc_attr__('Saved. Type here only to change it.', 'scraper-check') : ''));
                 ?></table>

@@ -199,7 +199,7 @@ final class ScraperCheck
      */
     public function explain(string $text, string $agent = ''): array
     {
-        $address = Address::parse($text) ?? throw new \InvalidArgumentException("'$text' isn't an address.");
+        $address = Address::parse($text) ?? throw new \InvalidArgumentException("'$text' isn't an address."); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output: whoever shows this text escapes it
         $never = $this->letThrough($address, $agent);
         $reason = $never !== '' ? '' : $this->onAList($address, $agent);
 
@@ -680,7 +680,7 @@ final class ScraperCheck
         try {
             $log = $this->settings['log'];
             match (true) {
-                $log === null => error_log("scraper-check: $text"),
+                $log === null => error_log("scraper-check: $text"), // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- the plugin gives a log of its own
                 is_callable($log) => $log($level, "scraper-check: $text"),
                 default => $log->$level("scraper-check: $text"),
             };

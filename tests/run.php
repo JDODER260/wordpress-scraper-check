@@ -69,6 +69,7 @@ $is('...keeps where they were going, without backslashes', 'name="next" value="/
 $is('...no backslash', false, str_contains($page, '\\'));
 $is('...no cache keeps it', 'no-store', $headers);
 $is('the style sheet', 'text/css', $get('/are-you-human/style.css', $cloud)[2]);
+$is('...the page has it, and the provider\'s script', [1, 1], [preg_match('~<link rel=.stylesheet.[^>]+human\.css~', $page), preg_match('~<script(?=[^>]* async)[^>]+challenges\.cloudflare\.com~', $page)]);
 $is('not passed', 403, $get('/are-you-human/', $cloud, ['cf-turnstile-response' => 'bad'])[0]);
 [$status, , $headers] = $get('/are-you-human/', $cloud, ['cf-turnstile-response' => 'good', 'next' => '/sample-page/', 'why' => 'cloud']);
 $is('passed', [303, true], [$status, str_contains($headers, 'Location: /sample-page/')]);
@@ -84,6 +85,16 @@ $is('a hidden file, and who asked for one', [403, 403], [$get('/.env', '8.20.30.
 $is('/wp-login.php is no hidden file here', 200, $get('/', '8.20.30.40')[0]);
 $save(['address_header' => 'HTTP_X_REAL_IP']);
 [, $page] = $get('/wp-admin/options-general.php?page=scraper-check&settings-updated=true', me: true);
+$run = static fn (string $script, string ...$more): array => [PHP_BINARY, __DIR__ . "/$script", $site, ...$more];
+$is('the table', 'the table is good', trim((string) shell_exec(implode(' ', array_map(escapeshellarg(...), $run('table.php'))))));
+$all = array_map(static fn () => proc_open($run('table.php', '50'), [1 => ['file', $null, 'w'], 2 => ['file', $null, 'w']], $_), range(1, 4));
+foreach ($all as $one) {
+    while (proc_get_status($one)['running']) {
+        usleep(20_000);
+    }
+}
+$table = trim((string) shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/together.php') . ' ' . escapeshellarg($site)));
+$is('four at once, 50 each', '200', $table);
 $is('a mistake is told, and changes nothing', [true, 403], [str_contains($page, 'address_header is the header as it is sent'), $get('/', $cloud)[0]]);
 $is('the week on the settings page', 'Rented server: ', $page);
 $log = array_filter(explode("\n", (string) @file_get_contents("$site/wp-content/debug.log")), static fn (string $line): bool => $line !== '' && !str_contains($line, 'WordPress.org'));

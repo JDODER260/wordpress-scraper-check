@@ -1,5 +1,5 @@
 <?php
-// Makes a WordPress on SQLite with this plugin in it: php tests/install.php <a WordPress folder> <its address>
+// Makes a WordPress with this plugin in it, on SQLite, or on the MySQL of WP_TEST_DB_HOST, WP_TEST_DB_USER, WP_TEST_DB_PASSWORD (in a database called wordpress): php tests/install.php <a WordPress folder> <its address>
 declare(strict_types=1);
 
 [, $site, $url] = $argv;
@@ -15,8 +15,11 @@ $copy = static function (string $from, string $to) use (&$copy): void {
     }
 };
 $copy(dirname(__DIR__), $plugin);
+$mysql = (string) getenv('WP_TEST_DB_HOST');
 $sqlite = "$site/wp-content/plugins/sqlite-database-integration";
-file_put_contents("$site/wp-content/db.php", strtr((string) file_get_contents("$sqlite/db.copy"), ['{SQLITE_IMPLEMENTATION_FOLDER_PATH}' => $sqlite, '{SQLITE_PLUGIN}' => 'sqlite-database-integration/load.php']));
+if ($mysql === '') {
+    file_put_contents("$site/wp-content/db.php", strtr((string) file_get_contents("$sqlite/db.copy"), ['{SQLITE_IMPLEMENTATION_FOLDER_PATH}' => $sqlite, '{SQLITE_PLUGIN}' => 'sqlite-database-integration/load.php']));
+}
 @mkdir("$site/wp-content/mu-plugins");
 file_put_contents("$site/wp-content/mu-plugins/pretend.php", <<<'PHP'
 <?php
@@ -24,7 +27,7 @@ add_filter('scraper_check_provider', static fn () => static fn (string $url, arr
 add_filter('pre_http_request', static fn () => new WP_Error('none', 'no internet in these tests'));
 add_action('wp_head', static fn () => print('<!-- the page -->'));
 PHP);
-$config = "<?php\ndefine('DB_NAME', 'x'); define('DB_USER', ''); define('DB_PASSWORD', ''); define('DB_HOST', '');\n\$table_prefix = 'wp_';\n"
+$config = "<?php\ndefine('DB_NAME', 'wordpress'); define('DB_USER', '" . getenv('WP_TEST_DB_USER') . "'); define('DB_PASSWORD', '" . getenv('WP_TEST_DB_PASSWORD') . "'); define('DB_HOST', '$mysql'); define('DB_CHARSET', 'utf8mb4');\n\$table_prefix = 'wp_';\n"
     . "define('WP_DEBUG', true); define('WP_DEBUG_DISPLAY', false); define('WP_DEBUG_LOG', true); define('DISABLE_WP_CRON', true);\n";
 foreach (['AUTH_KEY', 'SECURE_AUTH_KEY', 'LOGGED_IN_KEY', 'NONCE_KEY', 'AUTH_SALT', 'SECURE_AUTH_SALT', 'LOGGED_IN_SALT', 'NONCE_SALT'] as $name) {
     $config .= "define('$name', '" . bin2hex(random_bytes(20)) . "');\n";

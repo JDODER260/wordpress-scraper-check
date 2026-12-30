@@ -25,7 +25,7 @@ final class Updater
     public static function update(array $settings, Names $names, \Closure $fetch, \Closure $say, ?Lists $inUse = null): array
     {
         if ($settings['lists_file'] === '') {
-            throw new Refused("lists_file isn't set, so there is nowhere to save the lists.");
+            throw new Refused("lists_file isn't set, so there is nowhere to save the lists."); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output: whoever shows this text escapes it
         }
         if ($settings['update_names']) {
             try {
@@ -49,7 +49,7 @@ final class Updater
                 $found = Sources::read($source['format'], $file, $settings['home_countries'], $names);
             } catch (\Throwable $e) {       // one list down shouldn't lose the others
                 if ($source['needed']) {
-                    throw new Refused("$name: {$e->getMessage()} (needed; the old file is kept)", 0, $e);
+                    throw new Refused("$name: {$e->getMessage()} (needed; the old file is kept)", 0, $e); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output: whoever shows this text escapes it
                 }
                 $say("$name: skipped ({$e->getMessage()})");
                 continue;
@@ -110,7 +110,7 @@ final class Updater
             }
         }
         if ($wrong !== []) {
-            throw new Refused('Came back wrong, the old file is kept: ' . implode(', ', $wrong));
+            throw new Refused('Came back wrong, the old file is kept: ' . implode(', ', $wrong)); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output: whoever shows this text escapes it
         }
     }
 }

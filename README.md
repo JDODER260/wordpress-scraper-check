@@ -7,7 +7,7 @@ everybody gets the check instead, so a real person behind a VPN can go on.
 
 ## Set it up
 
-You need WordPress 6.4 or newer and PHP 8.1 or newer.
+You need WordPress 6.5 or newer and PHP 8.1 or newer.
 
 1. Download `scraper-check.zip` from the [newest release](https://github.com/JDODER260/wordpress-scraper-check/releases/latest).
 2. In WordPress: **Plugins > Add Plugin > Upload Plugin**, pick the file, **Install Now**, **Activate**.

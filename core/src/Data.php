@@ -26,7 +26,7 @@ final class Data
     {
         $text = self::read($name)[$key] ?? null;
 
-        return is_string($text) ? $text : throw new \LogicException("data/$name.json has no text called $key");
+        return is_string($text) ? $text : throw new \LogicException("data/$name.json has no text called $key"); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output: whoever shows this text escapes it
     }
 
     /**

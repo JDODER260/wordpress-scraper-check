@@ -12,7 +12,7 @@ namespace ScraperCheck;
  */
 final class Names
 {
-    public const URL = 'https://raw.githubusercontent.com/JDODER260/django-scraper-check/main/scraper_check/data/names.json';
+    public const URL = 'https://raw.githubusercontent.com/JDODER260/django-scraper-check/main/scraper_check/data/names.json'; // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- a list of names in JSON, not a script, style or picture
     private const KINDS = ['scrapers', 'hosting', 'vpn', 'not_hosting', 'robots'];
 
     /** @var array<string, list<string>>|null */
@@ -91,11 +91,11 @@ final class Names
                 throw new \UnexpectedValueException('not a list of names');
             }
             if (count($names) > $rules['most_names']) {
-                throw new \UnexpectedValueException("too many names in $kind");
+                throw new \UnexpectedValueException("too many names in $kind"); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output: whoever shows this text escapes it
             }
             foreach ($names as $name) {
                 if (!is_string($name) || !preg_match('~^(?:' . $rules['plain_name'] . ')\z~', $name)) {
-                    throw new \UnexpectedValueException("not a plain name in $kind");
+                    throw new \UnexpectedValueException("not a plain name in $kind"); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output: whoever shows this text escapes it
                 }
             }
             $out[$kind] = $names;
@@ -103,14 +103,14 @@ final class Names
         foreach ($out['scrapers'] as $name) {
             foreach ($rules['innocent'] as $agent) {
                 if (strlen($name) < 5 || stripos($agent, $name) !== false) {
-                    throw new \UnexpectedValueException("'$name' would match people's browsers or a search engine");
+                    throw new \UnexpectedValueException("'$name' would match people's browsers or a search engine"); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output: whoever shows this text escapes it
                 }
             }
         }
         foreach ([...$out['hosting'], ...$out['vpn']] as $name) {
             foreach ($rules['home_companies'] as $home) {
                 if (stripos($home, $name) !== false || stripos($name, $home) !== false) {
-                    throw new \UnexpectedValueException("'$name' would match people's home connections");
+                    throw new \UnexpectedValueException("'$name' would match people's home connections"); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output: whoever shows this text escapes it
                 }
             }
         }
