@@ -35,6 +35,7 @@ uptime monitors, your own server, and anything but opening a page. When somethin
 * **A cache in front** (a caching plugin that serves saved pages, a CDN, your host's own) answers for the pages it kept, and those never reach the check. It is never
   the check that is saved.
 * **The secret key** can be in `wp-config.php` instead: `define('SCRAPER_CHECK_SECRET_KEY', '...');`, and `SCRAPER_CHECK_SITE_KEY` alike.
+* **Something wrong, and you can't get in?** `define('SCRAPER_CHECK_OFF', true);` in `wp-config.php` switches it off. (Signing in is never asked anyway.)
 * **Every other setting** of [scraper-check](https://github.com/JDODER260/scraper-check-php#settings), in code:
 
 ```php

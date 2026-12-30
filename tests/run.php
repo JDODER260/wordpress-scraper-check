@@ -93,6 +93,12 @@ if (in_array('keep', $argv, true)) {
     echo "running at $url: ", $get('/', me: true)[0], "\n";
     sleep(240);
 }
+$config = (string) file_get_contents("$site/wp-config.php");
+file_put_contents("$site/wp-config.php", str_replace('<?php', "<?php\ndefine('SCRAPER_CHECK_OFF', true);", $config));
+sleep(3);        // opcache looks at a file again after two seconds
+$is('switched off in wp-config.php', 200, $get('/', $cloud)[0]);
+file_put_contents("$site/wp-config.php", $config);
+
 // Deleting it.
 $said = shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/delete.php') . ' ' . escapeshellarg($site));
 $is('deleting it leaves nothing', ['planned gone', false], [trim((string) $said), is_dir($folder)]);

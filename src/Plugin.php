@@ -60,6 +60,10 @@ final class Plugin
             }
         }
 
+        if (defined('SCRAPER_CHECK_OFF') && constant('SCRAPER_CHECK_OFF')) {
+            $found['enabled'] = false;
+        }
+
         return $found;
     }
 
