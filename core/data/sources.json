@@ -1,0 +1,380 @@
+{
+ "Googlebot": {
+  "group": "search",
+  "url": "https://developers.google.com/static/search/apis/ipranges/googlebot.json",
+  "format": "prefixes",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": true
+ },
+ "Google special crawlers": {
+  "group": "search",
+  "url": "https://developers.google.com/static/search/apis/ipranges/special-crawlers.json",
+  "format": "prefixes",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": true
+ },
+ "Bingbot": {
+  "group": "search",
+  "url": "https://www.bing.com/toolbox/bingbot.json",
+  "format": "prefixes",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": true
+ },
+ "Applebot": {
+  "group": "search",
+  "url": "https://search.developer.apple.com/applebot.json",
+  "format": "prefixes",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "DuckDuckBot": {
+  "group": "search",
+  "url": "https://duckduckgo.com/duckduckbot.json",
+  "format": "prefixes",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "UptimeRobot": {
+  "group": "monitors",
+  "url": "https://uptimerobot.com/inc/files/ips/IPv4andIPv6.txt",
+  "format": "lines",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "Pingdom IPv4": {
+  "group": "monitors",
+  "url": "https://my.pingdom.com/probes/ipv4",
+  "format": "lines",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "Pingdom IPv6": {
+  "group": "monitors",
+  "url": "https://my.pingdom.com/probes/ipv6",
+  "format": "lines",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "StatusCake": {
+  "group": "monitors",
+  "url": "https://app.statuscake.com/Workfloor/Locations.php?format=txt",
+  "format": "lines",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "Cloudflare IPv4": {
+  "group": "cloudflare",
+  "url": "https://www.cloudflare.com/ips-v4",
+  "format": "lines",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "Cloudflare IPv6": {
+  "group": "cloudflare",
+  "url": "https://www.cloudflare.com/ips-v6",
+  "format": "lines",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "iCloud Private Relay": {
+  "group": "relay",
+  "url": "https://mask-api.icloud.com/egress-ip-ranges.csv",
+  "format": "lines",
+  "terms": "Published by Apple, for telling its relay's addresses apart",
+  "terms_url": "https://developer.apple.com/icloud/prepare-your-network-for-icloud-private-relay/",
+  "on": true,
+  "needed": false
+ },
+ "Amazon AWS": {
+  "group": "cloud",
+  "url": "https://ip-ranges.amazonaws.com/ip-ranges.json",
+  "format": "aws",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "Google Cloud": {
+  "group": "cloud",
+  "url": "https://www.gstatic.com/ipranges/cloud.json",
+  "format": "prefixes",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "Oracle Cloud": {
+  "group": "cloud",
+  "url": "https://docs.oracle.com/en-us/iaas/tools/public_ip_ranges.json",
+  "format": "oracle",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "DigitalOcean": {
+  "group": "cloud",
+  "url": "https://digitalocean.com/geo/google.csv",
+  "format": "lines",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "Linode / Akamai": {
+  "group": "cloud",
+  "url": "https://geoip.linode.com/",
+  "format": "lines",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "Hosting companies IPv4": {
+  "group": "cloud",
+  "url": "https://github.com/sapics/ip-location-db/releases/download/latest/iptoasn-asn-ipv4-num.csv",
+  "format": "hosting",
+  "terms": "Public domain (PDDL 1.0)",
+  "terms_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+  "on": true,
+  "needed": false
+ },
+ "Hosting companies IPv6": {
+  "group": "cloud",
+  "url": "https://github.com/sapics/ip-location-db/releases/download/latest/iptoasn-asn-ipv6-num.csv",
+  "format": "hosting",
+  "terms": "Public domain (PDDL 1.0)",
+  "terms_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+  "on": true,
+  "needed": false
+ },
+ "GPTBot": {
+  "group": "scrapers",
+  "url": "https://openai.com/gptbot.json",
+  "format": "prefixes",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "OpenAI search": {
+  "group": "scrapers",
+  "url": "https://openai.com/searchbot.json",
+  "format": "prefixes",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "ChatGPT": {
+  "group": "scrapers",
+  "url": "https://openai.com/chatgpt-user.json",
+  "format": "prefixes",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "Anthropic": {
+  "group": "scrapers",
+  "url": "https://claude.com/crawling/bots.json",
+  "format": "prefixes",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "Perplexity": {
+  "group": "scrapers",
+  "url": "https://www.perplexity.ai/perplexitybot.json",
+  "format": "prefixes",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "Perplexity user": {
+  "group": "scrapers",
+  "url": "https://www.perplexity.ai/perplexity-user.json",
+  "format": "prefixes",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "Mistral": {
+  "group": "scrapers",
+  "url": "https://mistral.ai/mistralai-user-ips.json",
+  "format": "prefixes",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "Common Crawl": {
+  "group": "scrapers",
+  "url": "https://index.commoncrawl.org/ccbot.json",
+  "format": "prefixes",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "Ahrefs": {
+  "group": "scrapers",
+  "url": "https://api.ahrefs.com/v3/public/crawler-ip-ranges",
+  "format": "prefixes",
+  "terms": "Published by the company itself, for telling its addresses apart; its own terms apply",
+  "terms_url": "",
+  "on": true,
+  "needed": false
+ },
+ "Avastel (last day)": {
+  "group": "scrapers",
+  "url": "https://raw.githubusercontent.com/antoinevastel/avastel-bot-ips-lists/master/avastel-proxy-bot-ips-1day.txt",
+  "format": "lines",
+  "terms": "MIT",
+  "terms_url": "https://github.com/antoinevastel/avastel-bot-ips-lists#-license",
+  "on": true,
+  "needed": false
+ },
+ "Avastel ranges (8 days)": {
+  "group": "scrapers",
+  "url": "https://raw.githubusercontent.com/antoinevastel/avastel-bot-ips-lists/master/avastel-proxy-bot-ips-blocklist-8days.txt",
+  "format": "lines",
+  "terms": "MIT",
+  "terms_url": "https://github.com/antoinevastel/avastel-bot-ips-lists#-license",
+  "on": true,
+  "needed": false
+ },
+ "VPN companies IPv4": {
+  "group": "vpn",
+  "url": "https://github.com/sapics/ip-location-db/releases/download/latest/iptoasn-asn-ipv4-num.csv",
+  "format": "vpn",
+  "terms": "Public domain (PDDL 1.0)",
+  "terms_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+  "on": true,
+  "needed": false
+ },
+ "VPN companies IPv6": {
+  "group": "vpn",
+  "url": "https://github.com/sapics/ip-location-db/releases/download/latest/iptoasn-asn-ipv6-num.csv",
+  "format": "vpn",
+  "terms": "Public domain (PDDL 1.0)",
+  "terms_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+  "on": true,
+  "needed": false
+ },
+ "Tor exits": {
+  "group": "vpn",
+  "url": "https://check.torproject.org/torbulkexitlist",
+  "format": "lines",
+  "terms": "Published by the Tor Project, for telling its exits apart",
+  "terms_url": "https://check.torproject.org/",
+  "on": true,
+  "needed": false
+ },
+ "Countries IPv4": {
+  "group": "home",
+  "url": "https://github.com/sapics/ip-location-db/releases/download/latest/user-country-ipv4-num.csv",
+  "format": "home",
+  "terms": "Public domain (PDDL 1.0)",
+  "terms_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+  "on": true,
+  "needed": true
+ },
+ "Countries IPv6": {
+  "group": "home",
+  "url": "https://github.com/sapics/ip-location-db/releases/download/latest/user-country-ipv6-num.csv",
+  "format": "home",
+  "terms": "Public domain (PDDL 1.0)",
+  "terms_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+  "on": true,
+  "needed": true
+ },
+ "X4BNet VPN": {
+  "group": "vpn",
+  "url": "https://raw.githubusercontent.com/X4BNet/lists_vpn/main/output/vpn/ipv4.txt",
+  "format": "lines",
+  "terms": "No licence stated",
+  "terms_url": "https://github.com/X4BNet/lists_vpn#readme",
+  "on": false,
+  "needed": false
+ },
+ "Spamhaus DROP": {
+  "group": "scrapers",
+  "url": "https://www.spamhaus.org/drop/drop.txt",
+  "format": "lines",
+  "terms": "Free under its own terms of use; give credit",
+  "terms_url": "https://www.spamhaus.org/drop/terms/",
+  "on": false,
+  "needed": false
+ },
+ "Stop Forum Spam (30 days)": {
+  "group": "scrapers",
+  "url": "https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/stopforumspam_30d.ipset",
+  "format": "lines",
+  "terms": "Not for selling, nor in software you charge for",
+  "terms_url": "https://www.stopforumspam.com/license",
+  "on": false,
+  "needed": false
+ },
+ "FireHOL level 1": {
+  "group": "scrapers",
+  "url": "https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/firehol_level1.netset",
+  "format": "lines",
+  "terms": "No licence of its own; the lists inside it have theirs, some without commercial use",
+  "terms_url": "https://github.com/firehol/blocklist-ipsets#readme",
+  "on": false,
+  "needed": false
+ },
+ "FireHOL level 2": {
+  "group": "scrapers",
+  "url": "https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/firehol_level2.netset",
+  "format": "lines",
+  "terms": "No licence of its own; the lists inside it have theirs, some without commercial use",
+  "terms_url": "https://github.com/firehol/blocklist-ipsets#readme",
+  "on": false,
+  "needed": false
+ },
+ "FireHOL level 3": {
+  "group": "scrapers",
+  "url": "https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/firehol_level3.netset",
+  "format": "lines",
+  "terms": "No licence of its own; the lists inside it have theirs, some without commercial use",
+  "terms_url": "https://github.com/firehol/blocklist-ipsets#readme",
+  "on": false,
+  "needed": false
+ },
+ "FireHOL abusers (30 days)": {
+  "group": "scrapers",
+  "url": "https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/firehol_abusers_30d.netset",
+  "format": "lines",
+  "terms": "No licence of its own; the lists inside it have theirs, some without commercial use",
+  "terms_url": "https://github.com/firehol/blocklist-ipsets#readme",
+  "on": false,
+  "needed": false
+ }
+}

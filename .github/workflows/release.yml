@@ -1,0 +1,25 @@
+name: Release
+
+# Publishing a release on GitHub puts scraper-check.zip on it: the file people upload in WordPress.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          grep -q "Version:           ${GITHUB_REF_NAME#v}$" scraper-check.php
+          grep -q "Stable tag: ${GITHUB_REF_NAME#v}$" readme.txt
+          mkdir scraper-check
+          cp -r core src scraper-check.php uninstall.php readme.txt LICENSE DISCLAIMER.md scraper-check/
+          zip -qr scraper-check.zip scraper-check
+          gh release upload "$GITHUB_REF_NAME" scraper-check.zip
+        env:
+          GH_TOKEN: ${{ github.token }}

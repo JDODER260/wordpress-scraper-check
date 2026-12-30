@@ -1,0 +1,35 @@
+name: Tests
+
+# Everything here is done in under a minute. Keep it so.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {php: "8.1", wordpress: "wordpress-6.4"}
+          - {php: "8.4", wordpress: "latest"}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with: {php-version: "${{ matrix.php }}", coverage: none, extensions: "pdo_sqlite, curl"}
+      - run: |
+          curl -sSLo wp.zip https://wordpress.org/${{ matrix.wordpress }}.zip
+          curl -sSLo sqlite.zip https://downloads.wordpress.org/plugin/sqlite-database-integration.latest-stable.zip
+          unzip -q wp.zip -d site && unzip -q sqlite.zip -d site/wordpress/wp-content/plugins
+      - run: php tests/run.php site/wordpress

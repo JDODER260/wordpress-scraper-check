@@ -1,0 +1,68 @@
+{
+ "why": {
+  "pages": "Too many pages at once",
+  "name": "Says it's a scraper",
+  "scraper": "Known scraper",
+  "vpn": "VPN or Tor",
+  "cloud": "Rented server",
+  "abroad": "From another country",
+  "watcher": "Found by the traffic watcher",
+  "browser": "Not a real browser",
+  "hopping": "One cookie on many connections",
+  "direct": "Straight to a page, from nowhere"
+ },
+ "hidden": "(^|/)\\.(env|git|aws|ssh|svn|hg|vscode|DS_Store|htpasswd)(\\b|$)|^/+(wp-(login|admin|includes|config|content)|wordpress|xmlrpc\\.php|phpinfo|phpmyadmin|vendor/phpunit|actuator/|cgi-bin/|server-status|boaform/|_ignition/)",
+ "monitors": "uptimerobot|statuscake|pingdom|site24x7",
+ "programs": "^(curl|wget|python|aiohttp|httpx|go-http-client|axios|node-fetch|undici|java/|libwww|guzzle)",
+ "honest": "bot|crawl|spider|slurp|preview|externalhit|whatsapp|telegram|discord|slack|embed|duckduck|lighthouse",
+ "sends_fetch_mode": "\\b(?:Chrome|Firefox)/(\\d+)",
+ "sends_fetch_mode_since": 90,
+ "plain_name": "[A-Za-z0-9][A-Za-z0-9 ._/+&-]{1,38}[A-Za-z0-9.-]",
+ "most_names": 600,
+ "innocent": [
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0",
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 OPR/127.0.0.0",
+  "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+  "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",
+  "Mozilla/5.0 (Linux; Android 14; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/29.0 Chrome/136.0.0.0 Mobile Safari/537.36",
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:146.0) Gecko/20100101 Firefox/146.0",
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Safari/605.1.15",
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1",
+  "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+  "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
+  "Mozilla/5.0 (compatible; DuckDuckBot/1.1; +http://duckduckgo.com/duckduckbot.html)",
+  "Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)",
+  "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+  "Twitterbot/1.0",
+  "WhatsApp/2.24.1 A",
+  "TelegramBot (like TwitterBot)",
+  "Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
+  "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)",
+  "LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)",
+  "Mozilla/5.0+(compatible; UptimeRobot/2.0; http://www.uptimerobot.com/)",
+  "Pingdom.com_bot_version_1.4_(http://www.pingdom.com/)"
+ ],
+ "home_companies": [
+  "comcast",
+  "verizon",
+  "t-mobile",
+  "charter",
+  "vodafone",
+  "orange",
+  "telekom",
+  "at&t"
+ ],
+ "host_in_it": "(?<![a-z0-9])(?:host[a-z0-9]*|[a-z0-9]+hosts?|[a-z0-9]*hosting[a-z0-9]*)(?![a-z0-9])",
+ "not_pages": [
+  "/robots.txt",
+  "/favicon",
+  "/.well-known/"
+ ],
+ "watcher": {
+  "many": 6,
+  "spread_seconds": 600,
+  "mostly": 0.8
+ }
+}

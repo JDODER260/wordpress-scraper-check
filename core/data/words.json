@@ -1,0 +1,62 @@
+{
+ "en": {
+  "title": "Are you human?",
+  "intro": "Programs copy this site all day. Do this quick check, then carry on to your page. We only ask once in a while.",
+  "continue": "Continue",
+  "noscript": "Turn on JavaScript to do the check.",
+  "cookies": "Seeing this over and over? Cookies need to be on for this site.",
+  "cant": "Can't do this check?",
+  "contact": "Contact us",
+  "failed": "The check didn't finish. Wait for the green tick, then press the button again."
+ },
+ "de": {
+  "title": "Sind Sie ein Mensch?",
+  "intro": "Programme kopieren diese Website den ganzen Tag. Machen Sie diese kurze Prüfung, dann geht es weiter zu Ihrer Seite. Wir fragen nur ab und zu.",
+  "continue": "Weiter",
+  "noscript": "Schalten Sie JavaScript ein, um die Prüfung zu machen.",
+  "cookies": "Sehen Sie das immer wieder? Für diese Website müssen Cookies eingeschaltet sein.",
+  "cant": "Sie können diese Prüfung nicht machen?",
+  "contact": "Kontaktieren Sie uns",
+  "failed": "Die Prüfung wurde nicht fertig. Warten Sie auf das grüne Häkchen und drücken Sie dann noch einmal auf den Knopf."
+ },
+ "es": {
+  "title": "¿Es usted una persona?",
+  "intro": "Hay programas que copian este sitio todo el día. Haga esta comprobación rápida y siga a su página. Solo lo pedimos de vez en cuando.",
+  "continue": "Continuar",
+  "noscript": "Active JavaScript para hacer la comprobación.",
+  "cookies": "¿Le aparece esto una y otra vez? Las cookies deben estar activadas para este sitio.",
+  "cant": "¿No puede hacer esta comprobación?",
+  "contact": "Contáctenos",
+  "failed": "La comprobación no terminó. Espere a la marca verde y pulse el botón otra vez."
+ },
+ "fr": {
+  "title": "Êtes-vous humain ?",
+  "intro": "Des programmes copient ce site toute la journée. Faites cette vérification rapide, puis continuez vers votre page. Nous ne la demandons que de temps en temps.",
+  "continue": "Continuer",
+  "noscript": "Activez JavaScript pour faire la vérification.",
+  "cookies": "Cette page revient sans cesse ? Les cookies doivent être activés pour ce site.",
+  "cant": "Vous ne pouvez pas faire cette vérification ?",
+  "contact": "Contactez-nous",
+  "failed": "La vérification n’est pas terminée. Attendez la coche verte, puis appuyez de nouveau sur le bouton."
+ },
+ "nl": {
+  "title": "Bent u een mens?",
+  "intro": "Programma's kopiëren deze site de hele dag. Doe deze korte controle en ga daarna verder naar uw pagina. We vragen het maar af en toe.",
+  "continue": "Doorgaan",
+  "noscript": "Zet JavaScript aan om de controle te doen.",
+  "cookies": "Ziet u dit steeds weer? Voor deze site moeten cookies aan staan.",
+  "cant": "Kunt u deze controle niet doen?",
+  "contact": "Neem contact met ons op",
+  "failed": "De controle was niet klaar. Wacht op het groene vinkje en druk dan nog eens op de knop."
+ },
+ "pt-BR": {
+  "title": "Você é humano?",
+  "intro": "Programas copiam este site o dia todo. Faça esta verificação rápida e siga para a sua página. Só pedimos de vez em quando.",
+  "continue": "Continuar",
+  "noscript": "Ative o JavaScript para fazer a verificação.",
+  "cookies": "Está vendo isto toda hora? Os cookies precisam estar ativados para este site.",
+  "cant": "Não consegue fazer esta verificação?",
+  "contact": "Fale conosco",
+  "failed": "A verificação não terminou. Espere o sinal verde e aperte o botão de novo."
+ }
+}
